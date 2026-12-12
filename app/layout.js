@@ -1,76 +1,30 @@
 import "./globals.css";
-import Image from "next/image";
-import Link from "next/link";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import Header from "./Header";
 
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const metadata = {
-  title: "Omnifolio", // <-- DIUBAH
+  title: "Omnifolio",
   description: "Portfolio tracker & trading lab",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body>
+    <html lang="en" className={`${plusJakartaSans.variable} ${jetBrainsMono.variable}`}>
+      <body className="bg-black text-[#e6eef8] antialiased">
         <Header />
-
         <main>{children}</main>
-
-        {/* Footer */}
-        <footer className="bg-black border-t border-gray-800 mt-16">
-          <div className="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-gray-400">
-            <div>
-              <Image src="/logo.svg" alt="Omnifolio" width={120} height={30} /> {/* <-- DIUBAH */}
-              <p className="mt-3 text-xs leading-relaxed">
-                Omnifolio is your all-in-one portfolio tracker. {/* <-- DIUBAH */}
-                Designed for investors who want clarity and control.
-              </p>
-            </div>
-            <div>
-              <h4 className="text-white font-semibold">Product</h4>
-              <ul className="mt-2 space-y-1">
-                <li>
-                  <Link href="/dashboard" className="hover:text-white">
-                    Dashboard
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/lab" className="hover:text-white">
-                    AI Lab
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/trade" className="hover:text-white">
-                    Trading
-                  </Link>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="text-white font-semibold">Company</h4>
-              <ul className="mt-2 space-y-1">
-                <li>
-                  <Link href="/terms" className="hover:text-white">
-                    Terms
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/privacy" className="hover:text-white">
-                    Privacy
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/contact" className="hover:text-white">
-                    Contact
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div className="border-t border-gray-800 text-center py-4 text-xs text-gray-500">
-            © 2025 Omnifolio. All rights reserved. {/* <-- DIUBAH */}
-          </div>
-        </footer>
       </body>
     </html>
   );

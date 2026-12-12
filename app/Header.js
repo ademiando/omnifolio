@@ -1,113 +1,102 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-// Komponen Ikon Close (X) sudah dihapus karena tidak lagi digunakan
+const NAV_ITEMS = [
+  { href: "/", label: "Dashboard" },
+  { href: "/lab", label: "Lab" },
+];
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
 
-  // Sekarang toggleMenu menangani buka dan tutup
-  const toggleMenu = () => setIsOpen(!isOpen);
-  
-  // Fungsi closeMenu yang spesifik masih berguna untuk item link
-  const closeMenu = () => setIsOpen(false); 
+  const toggleMenu = () => setIsOpen((prev) => !prev);
+  const closeMenu = () => setIsOpen(false);
 
-  // Mencegah scroll di body saat menu terbuka
-  if (typeof window !== "undefined") {
-    document.body.style.overflow = isOpen ? "hidden" : "auto";
-  }
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    if (isOpen) {
+      window.addEventListener("keydown", handleKeyDown);
+    }
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
 
   return (
     <>
-      {/* Tombol Hamburger (Lebih Kecil dan Rapat) */}
       <button
-        onClick={toggleMenu} // Menggunakan toggleMenu untuk buka/tutup
-        className={`fixed top-3 left-3 z-[60] w-7 h-7 p-1.5 flex flex-col justify-center items-center gap-1 
-                   bg-black/30 backdrop-blur-sm rounded-md
-                   transition-all duration-300 ease-in-out
-                   hover:bg-black/50`}
+        type="button"
+        onClick={toggleMenu}
+        className="fixed top-3 left-3 z-[60] w-8 h-8 p-1.5 flex flex-col justify-center items-center gap-1 rounded-md transition-colors duration-200 hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
         aria-label="Toggle menu"
+        aria-expanded={isOpen}
+        aria-controls="main-nav-drawer"
       >
-        {/* Animasi Garis menjadi X */}
         <span
-          className={`block w-full h-[1.5px] bg-gray-300 transition-all duration-300 ease-in-out ${
-            isOpen ? "transform rotate-45 translate-y-[3px]" : "" 
+          className={`block w-full h-[1.5px] bg-gray-200 transition-all duration-300 ease-in-out ${
+            isOpen ? "transform rotate-45 translate-y-[5.5px]" : ""
           }`}
-        ></span>
+        />
         <span
-          className={`block w-full h-[1.5px] bg-gray-300 transition-all duration-300 ease-in-out ${
+          className={`block w-full h-[1.5px] bg-gray-200 transition-all duration-300 ease-in-out ${
             isOpen ? "opacity-0" : ""
           }`}
-        ></span>
+        />
         <span
-          className={`block w-full h-[1.5px] bg-gray-300 transition-all duration-300 ease-in-out ${
-            isOpen ? "transform -rotate-45 -translate-y-[3px]" : "" 
+          className={`block w-full h-[1.5px] bg-gray-200 transition-all duration-300 ease-in-out ${
+            isOpen ? "transform -rotate-45 -translate-y-[5.5px]" : ""
           }`}
-        ></span>
+        />
       </button>
 
-      {/* --- Panel Menu (Lebar 75% dari Kiri) --- */}
-      
-      {/* 1. Latar Belakang Overlay (Klik untuk menutup) */}
       <div
-        onClick={closeMenu} // Tetap bisa klik overlay untuk menutup
-        className={`fixed inset-0 z-40 bg-black/50 backdrop-blur-sm
-                    transition-opacity duration-500 ease-in-out
-                    ${isOpen ? "opacity-100 visible" : "opacity-0 invisible"}`}
-      ></div>
+        aria-hidden="true"
+        onClick={closeMenu}
+        className={`fixed inset-0 z-40 bg-black/60 backdrop-blur-sm transition-opacity duration-300 ease-in-out ${
+          isOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
+        }`}
+      />
 
-      {/* 2. Konten Menu (Slide-in 75%) */}
-      <div
-        className={`fixed top-0 left-0 z-50 h-full w-[75%] max-w-sm 
-                    p-8 flex flex-col items-center 
-                    bg-black/80 backdrop-blur-lg shadow-2xl
-                    transition-transform duration-500 ease-in-out
-                    ${isOpen ? "translate-x-0" : "-translate-x-full"}`} // Slide dari kiri
+      <aside
+        id="main-nav-drawer"
+        aria-label="Main navigation"
+        aria-hidden={!isOpen}
+        className={`fixed top-0 left-0 z-50 h-full w-[75%] max-w-sm p-8 flex flex-col items-center bg-zinc-950/95 backdrop-blur-lg border-r border-white/10 shadow-2xl transition-transform duration-300 ease-in-out ${
+          isOpen ? "translate-x-0" : "-translate-x-full pointer-events-none"
+        }`}
       >
-        {/* Tombol Close 'X' (DIHAPUS) */}
-
-        <div className="w-full h-full flex flex-col items-center">
-          {/* Konten Atas & Tengah (Hanya Nav) */}
-          <div className="flex-grow flex flex-col items-center justify-center text-center">
-            
-            {/* Navbar (Font Besar & Bold) */}
-            <nav className="flex flex-col items-center gap-8 text-4xl font-bold text-white">
-              <Link
-                href="/dashboard"
-                onClick={closeMenu}
-                className="hover:opacity-70 transition-opacity"
-              >
-                Dashboard
-              </Link>
-              <Link
-                href="/lab"
-                onClick={closeMenu}
-                className="hover:opacity-70 transition-opacity"
-              >
-                Lab
-              </Link>
-              <Link
-                href="/trade"
-                onClick={closeMenu}
-                className="hover:opacity-70 transition-opacity"
-              >
-                Trade
-              </Link>
-              <a
-                href="https://github.com/"
-                target="_blank"
-                rel="noreferrer"
-                onClick={closeMenu}
-                className="hover:opacity-70 transition-opacity"
-              >
-                Docs
-              </a>
-            </nav>
-          </div>
+        <div className="w-full h-full flex flex-col items-center justify-center text-center">
+          <nav className="flex flex-col items-center gap-8 text-3xl sm:text-4xl font-bold text-white">
+            {NAV_ITEMS.map((item) => {
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/" || pathname === "/dashboard"
+                  : pathname.startsWith(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={closeMenu}
+                  tabIndex={isOpen ? 0 : -1}
+                  className={`transition-colors whitespace-nowrap ${
+                    isActive ? "text-emerald-400" : "text-white hover:text-emerald-300"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
         </div>
-      </div>
+      </aside>
     </>
   );
 }
