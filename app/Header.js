@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { PWAInstallButton } from "@/components/ui/PWAComponents";
 
 const NAV_ITEMS = [
   { href: "/", label: "Dashboard" },
@@ -73,7 +74,7 @@ export default function Header() {
           isOpen ? "translate-x-0" : "-translate-x-full pointer-events-none"
         }`}
       >
-        <div className="w-full h-full flex flex-col items-center justify-center text-center">
+        <div className="w-full h-full flex flex-col items-center justify-center text-center gap-10">
           <nav className="flex flex-col items-center gap-8 text-3xl sm:text-4xl font-bold text-white">
             {NAV_ITEMS.map((item) => {
               const isActive =
@@ -95,6 +96,7 @@ export default function Header() {
               );
             })}
           </nav>
+          <PWAInstallButton variant="drawer" onActionDone={closeMenu} />
         </div>
       </aside>
     </>

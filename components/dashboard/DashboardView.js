@@ -9,6 +9,7 @@ import {
   UserAvatar,
 } from "@/components/ui/Icons";
 import { BottomSheet, ConfirmModal, Modal } from "@/components/ui/Modal";
+import { PWAInstallButton } from "@/components/ui/PWAComponents";
 import {
   formatCurrency,
   formatCurrencyCompactNoSymbol,
@@ -942,6 +943,7 @@ export default function DashboardView() {
         <header className="p-4 pl-14 flex justify-end items-center sticky top-0 bg-black/95 backdrop-blur-md z-10 w-full">
           <h1 className="sr-only">Portfolio Dashboard</h1>
           <div className="flex items-center gap-3 sm:gap-5">
+            <PWAInstallButton variant="compact" />
             <button
               type="button"
               onClick={() => setAddAssetModalOpen(true)}

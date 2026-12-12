@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { TrashIcon } from "@/components/ui/Icons";
+import { PWAInstallButton } from "@/components/ui/PWAComponents";
 import { formatCurrency, formatCurrencyShort, formatQty } from "@/lib/formatters";
 import { computePeriodReturns } from "@/lib/portfolioEngine";
 import { AreaChart } from "./Charts";
@@ -229,6 +230,7 @@ export function ManagePortfolioSheet({ onAddBalance, onWithdraw, onClearAll, onE
         <button type="button" onClick={onImport} className="w-full text-left p-2.5 rounded hover:bg-zinc-700/50 text-gray-300">
           Import from CSV/TSV
         </button>
+        <PWAInstallButton variant="menu" />
         <div className="border-t border-zinc-700 my-2" />
         <button type="button" onClick={onClearAll} className="w-full text-left p-2.5 rounded hover:bg-red-700/20 text-red-400">
           Erase all data
